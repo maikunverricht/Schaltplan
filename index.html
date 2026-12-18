@@ -18,6 +18,8 @@ html[data-theme="light"]{--amber-text:#8A5A00;--teal-text:#0F6E5E}
 .sp-einst .sp-einst-k{font-size:12px;color:var(--text-3)}
 .sp-einst>.dropbox,.sp-einst>.cfgbar{margin:0 14px 14px}
 
+/* 18.12.2026 (Maik, Review): Hinweis „Beispieldaten“ nur einmal – solange das gelbe Band steht, ruht das Abzeichen */
+body:has(> .wbb) .badge.bsp,body:has(> .wbb) #bSample{display:none!important}
 /* ── Im Arbeitsplatz (html.im-ap, seit 18.12.2026): schmale Leiste nur mit den eigenen Knöpfen ── */
 html.im-ap .nav .brand,html.im-ap .nav .nav-tag,html.im-ap .nav .clock,html.im-ap .nav #themeBtn,
 html.im-ap .nav a[href*="WerkbankUnverricht"],html.im-ap .nav [data-wb-lizenz]{display:none!important}
@@ -6846,7 +6848,7 @@ function renderStats(){
   const und=m.flows.filter(f=>f.st==="undecl").length,unu=m.flows.filter(f=>f.st==="unused").length;
   const sample=S.files.some(f=>f.sample);
   const cf=S.cfg.mode==="cfg"?'<span class="badge cfgb">Konfiguration</span>':"";
-  $("#stats").innerHTML=(sample?'<span class="badge">Beispieldaten</span>':"")+cf+
+  $("#stats").innerHTML=(sample?'<span class="badge bsp">Beispieldaten</span>':"")+cf+
    `<span class="stat"><b>${nc}</b> FCs</span><span class="stat"><b>${m.M.size}</b> Messages</span><span class="stat"><b>${np}</b> Prozesse</span>`+
    (und?`<span class="stat" style="color:var(--over)"><b>${und}</b> undeklariert</span>`:"")+(unu?`<span class="stat"><b>${unu}</b> ungenutzt</span>`:"")+(S.loops&&S.loops.loops.length?`<button class="stat lnk" type="button" id="statLoops">⟲ <b>${S.loops.loops.length}</b> Loop${S.loops.loops.length===1?"":"s"}</button>`:"");
   const sl=$("#statLoops");if(sl)sl.onclick=()=>{openTab("if");setTimeout(()=>$("#loopsheet").scrollIntoView({behavior:"smooth",block:"start"}),60)};
@@ -8124,21 +8126,23 @@ try{const t=localStorage.getItem("ap-tab");if(t&&t!=="arch")openTab(t)}catch(e){
 /* WBMarke · Prozessmarke für die Produktiv-Werkzeuge (seit 19.11.2026, Design-Check Maßnahme 1).
    Eine schmale Kopfzeile: welcher Schritt im V, welches Issue aktiv ist (wb-aktiver-auftrag),
    Status des Schritts aus der Lesekopie des KapazitätenPlaners, Link zum nächsten Schritt.
-   Nummern und Namen wie im Kontor-V. Liest nur, schreibt nur die Reiter-Vorwahl des Ziels.
+   Nummern und Namen wie die Schritte im Produktiv-Dashboard des Arbeitsplatzes. Liest nur, schreibt nur die Reiter-Vorwahl des Ziels.
    Aufruf: WBMarke.start({ werkzeug:'schaltplan', ziel:'main', schritt:function(){ return '2'; } }) */
 (function(){
   'use strict';
   var S = {
-    kp:   { nr:'0', name:'Einplanen',            swe:'',      wz:'KapazitätenPlaner', kp:'EIN' },
-    '1':  { nr:'①', name:'Systemanforderungen',  swe:'SWE.1', wz:'Anforderungsbuch',  kp:'SWE.1', id:'anforderungsbuch', tab:'auftraege/system' },
-    '2':  { nr:'②', name:'Wirkkettenanalyse',    swe:'SWE.2', wz:'Schaltplan',        kp:'SWE.2', id:'schaltplan', tab:'arch' },
-    '3':  { nr:'③', name:'SW-Anforderungen',     swe:'SWE.1', wz:'Anforderungsbuch',  kp:'SWE.1', id:'anforderungsbuch', tab:'auftraege/software' },
-    '4':  { nr:'④', name:'Funktionsebene',       swe:'SWE.2', wz:'Schaltplan',        kp:'SWE.2', id:'schaltplan', tab:'fn' },
-    '5':  { nr:'⑤', name:'Feinentwurf',          swe:'SWE.3', wz:'Funktionsentwurf',  kp:'SWE.3', id:'funktionsentwurf' },
-    '5r': { nr:'⑤', name:'Review Funktionsentwurf', swe:'SWE.3', wz:'CodeCompare',    kp:'SWE.3', id:'codecompare' },
-    swe4: { nr:'',  name:'Unit-/Weakspottest',   swe:'SWE.4', wz:'TestcaseManager',   kp:'SWE.4', id:'testcasemanager', tab:'komponente' },
-    swe5: { nr:'',  name:'Integrationstest',     swe:'SWE.5', wz:'TestcaseManager',   kp:'SWE.5', id:'testcasemanager', tab:'cluster' },
-    swe6: { nr:'',  name:'Qualifikation',        swe:'SWE.6', wz:'TestcaseManager',   kp:'SWE.6', id:'testcasemanager', tab:'system' },
+    /* Seit 18.12.2026 (Maik, Review „eine Nummerierung“): Nummern und Namen wie die Schritte 1–11
+       im Ablauf des Produktiv-Dashboards (Arbeitsplatz, VF_SCHRITTE). Eingang, Einplanen und Abschluss ohne Nummer. */
+    kp:   { nr:'',  name:'Einplanen',            swe:'',      wz:'KapazitätenPlaner', kp:'EIN' },
+    '1':  { nr:'③', name:'System L1·L2',         swe:'SWE.1', wz:'Anforderungsbuch',  kp:'SWE.1', id:'anforderungsbuch', tab:'auftraege/system' },
+    '2':  { nr:'④', name:'Wirkkette',            swe:'SWE.2', wz:'Schaltplan',        kp:'SWE.2', id:'schaltplan', tab:'arch' },
+    '3':  { nr:'⑤', name:'Interfaces L3·L4',     swe:'SWE.1', wz:'Anforderungsbuch',  kp:'SWE.1', id:'anforderungsbuch', tab:'auftraege/software' },
+    '4':  { nr:'⑥', name:'Funktionen im Cluster', swe:'SWE.2', wz:'Schaltplan',       kp:'SWE.2', id:'schaltplan', tab:'fn' },
+    '5':  { nr:'⑦', name:'Feinentwurf',          swe:'SWE.3', wz:'Funktionsentwurf',  kp:'SWE.3', id:'funktionsentwurf' },
+    '5r': { nr:'⑦', name:'Review Funktionsentwurf', swe:'SWE.3', wz:'CodeCompare',  kp:'SWE.3', id:'codecompare' },
+    swe4: { nr:'⑨', name:'Unit-/Weakspottest',   swe:'SWE.4', wz:'TestcaseManager',   kp:'SWE.4', id:'testcasemanager', tab:'komponente' },
+    swe5: { nr:'⑩', name:'Integrationstest',     swe:'SWE.5', wz:'TestcaseManager',   kp:'SWE.5', id:'testcasemanager', tab:'cluster' },
+    swe6: { nr:'⑪', name:'Qualifikation',        swe:'SWE.6', wz:'TestcaseManager',   kp:'SWE.6', id:'testcasemanager', tab:'system' },
     abs:  { nr:'',  name:'Abschluss',            swe:'',      wz:'KapazitätenPlaner', kp:'ABS', id:'kapazitaetenplaner' },
     ist:  { nr:'',  name:'Projektführung · Ist', swe:'',      wz:'Auswertung' }
   };
@@ -8203,7 +8207,7 @@ try{const t=localStorage.getItem("ap-tab");if(t&&t!=="arch")openTab(t)}catch(e){
       var href = w && w.id && REPO[w.id] ? '../' + REPO[w.id] + '/' + (w.id === 'anforderungsbuch' && w.tab ? '#' + w.tab : '') : '';
       el.innerHTML =
         '<span class="wbm-s"' + (f ? ' title="Schritt ' + esc(f[1]) + ' (KapazitätenPlaner)"' : '') + '><span class="wbm-d" style="background:' + (f ? f[0] : 'transparent') + ';' + (f ? '' : 'border:1px solid currentColor;opacity:.5') + '"></span><b>' + esc(marke(s)) + '</b></span>'
-        + '<span class="wbm-i">' + (ak && ak.id ? '<code>' + esc(ak.id) + '</code> ' + esc(ak.titel || '') + (f ? ' · ' + esc(f[1]) : '') : '<span class="wbm-k">kein aktives Issue – im Kontor oder KapazitätenPlaner wählen</span>') + '</span>'
+        + '<span class="wbm-i">' + (ak && ak.id ? '<code>' + esc(ak.id) + '</code> ' + esc(ak.titel || '') + (f ? ' · ' + esc(f[1]) : '') : '<span class="wbm-k">kein aktives Issue – ' + (/[?&]im=arbeitsplatz(&|$)/.test(location.search) ? 'an der Uhr im Produktiv-Dashboard wählen' : 'im Kontor oder KapazitätenPlaner wählen') + '</span>') + '</span>'
         + (w ? (href ? '<a href="' + esc(href) + '" data-wbm-weiter="' + esc(WEITER[k]) + '">weiter: ' + esc(marke(w)) + ' →</a>' : '<span class="wbm-k">weiter: ' + esc(marke(w)) + '</span>') : '');
       var a = el.querySelector('a[data-wbm-weiter]'); if (a) a.addEventListener('click', function(e){ oeffnen(w, e); });
     }
