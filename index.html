@@ -1,4 +1,5 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8">
+<script>/* Im Arbeitsplatz eingebettet (?im=arbeitsplatz, seit 18.12.2026, Maik): keine eigene Kopfzeile – Marke, Uhrzeit, Hell/Dunkel, Lizenz und Werkbank führt dort der Arbeitsplatz; hier bleiben nur die eigenen Knöpfe als schmale Leiste. */try{if(/[?&]im=arbeitsplatz(&|$)/.test(location.search)&&window.parent!==window){document.documentElement.classList.add("im-ap");/* Hell/Dunkel stellt dann der Arbeitsplatz um – hier folgen */addEventListener("storage",function(e){if((e.key==="wb-theme"||e.key==="wb-cockpit-theme")&&(e.newValue==="light"||e.newValue==="dark"))document.documentElement.setAttribute("data-theme",e.newValue);});}}catch(e){}</script>
 <!-- Keine Verbindung nach außen: der Browser blockiert jede externe Anfrage -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="Schaltplan: Import- und Export-Schnittstellen aus C-Code und PaVaSt, Aufrufketten und FC-Graph – läuft lokal im Browser."><meta name="theme-color" content="#06090E"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%2306090E'/%3E%3Cg%20transform='translate%2816%2016%29%20scale%280.19%29%20translate%28-60%20-56%29'%3E%3Cpath%20d='M26%2C16%20V62%20A34%2C34%200%200%200%2094%2C62%20V16'%20fill='none'%20stroke='%23EDF0F3'%20stroke-width='22'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='60'%20cy='64'%20r='18.5'%20fill='%23F2B33D'/%3E%3C/g%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Design-Check 19.11.2026: Klickziele mindestens 24 px */
@@ -16,6 +17,13 @@ html[data-theme="light"]{--amber-text:#8A5A00;--teal-text:#0F6E5E}
 .sp-einst[open]>summary::before{content:"▾"}
 .sp-einst .sp-einst-k{font-size:12px;color:var(--text-3)}
 .sp-einst>.dropbox,.sp-einst>.cfgbar{margin:0 14px 14px}
+
+/* ── Im Arbeitsplatz (html.im-ap, seit 18.12.2026): schmale Leiste nur mit den eigenen Knöpfen ── */
+html.im-ap .nav .brand,html.im-ap .nav .nav-tag,html.im-ap .nav .clock,html.im-ap .nav #themeBtn,
+html.im-ap .nav a[href*="WerkbankUnverricht"],html.im-ap .nav [data-wb-lizenz]{display:none!important}
+html.im-ap .nav-in{width:max-content;max-width:100%;margin-right:0;height:44px;padding:0 5px;gap:6px}
+html.im-ap .nav-r{margin-left:0}
+html.im-ap .nav:not(:has(.nav-r > :not([hidden]):not(.clock):not(#themeBtn):not([href*="WerkbankUnverricht"]):not([data-wb-lizenz]))){display:none}
 </style><script>
 /* ═══ WBBeispiel-Start: Band „Beispieldaten“ – gleich in allen Werkzeugen ═══
    Solange kein eigener Bestand geladen ist, zeigt das Werkzeug erfundene
@@ -5681,6 +5689,7 @@ module.exports = __WEBPACK_EXTERNAL_MODULE__4__;
     b.type = 'button';
     b.className = cfg.fussKlasse || 'pill sm';
     b.textContent = lage && lage.status === 'frei' ? 'Lizenz' : 'Freischalten';
+    b.setAttribute('data-wb-lizenz', '');   /* im Arbeitsplatz ausgeblendet (html.im-ap) */
     b.addEventListener('click', dialogAuf);
     /* Vor den letzten Eintrag – der ist in allen Werkzeugen der Verweis
        nach draußen, und davor gehört der Lizenzknopf hin. */
