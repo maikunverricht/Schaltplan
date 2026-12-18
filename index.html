@@ -19,7 +19,7 @@ html[data-theme="light"]{--amber-text:#8A5A00;--teal-text:#0F6E5E}
 .sp-einst>.dropbox,.sp-einst>.cfgbar{margin:0 14px 14px}
 
 /* 18.12.2026 (Maik, Review): Hinweis „Beispieldaten“ nur einmal – solange das gelbe Band steht, ruht das Abzeichen */
-body:has(> .wbb) .badge.bsp,body:has(> .wbb) #bSample{display:none!important}
+body:has(> .wbb) .badge.bsp,body:has(> .wbb) #bSample,html.im-ap .badge.bsp,html.wbb-an #bSample{display:none!important}
 /* ── Im Arbeitsplatz (html.im-ap, seit 18.12.2026): schmale Leiste nur mit den eigenen Knöpfen ── */
 html.im-ap .nav .brand,html.im-ap .nav .nav-tag,html.im-ap .nav .clock,html.im-ap .nav #themeBtn,
 html.im-ap .nav a[href*="WerkbankUnverricht"],html.im-ap .nav [data-wb-lizenz]{display:none!important}
@@ -44,13 +44,13 @@ html.im-ap .nav:not(:has(.nav-r > :not([hidden]):not(.clock):not(#themeBtn):not(
     var st = document.createElement('style'); st.id = 'wbb-stil';
     st.textContent =
       '.wbb{position:fixed;left:14px;bottom:14px;z-index:2147482000;' +
-      'display:flex;align-items:center;gap:10px;white-space:nowrap;justify-content:center;max-width:calc(50vw - 160px);' +
+      'display:flex;align-items:center;gap:10px;white-space:nowrap;justify-content:center;max-width:calc(100vw - 28px);' +
       'padding:7px 8px 7px 14px;border-radius:999px;font:600 12.5px/1.25 var(--display,system-ui,sans-serif);' +
       'color:#1A1204;background:var(--amber,var(--accent,#F2B33D));' +
       'box-shadow:0 10px 30px -10px rgba(0,0,0,.55),0 0 0 3px color-mix(in srgb,var(--amber,var(--accent,#F2B33D)) 28%,transparent)}' +
       '.wbb .wbb-p{width:8px;height:8px;border-radius:50%;background:#1A1204;flex:none;animation:wbbP 1.8s ease-in-out infinite}' +
       '.wbb b{letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}' +
-      '.wbb .wbb-t{font-weight:500;opacity:.85;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
+      '.wbb .wbb-t{font-weight:500;opacity:.85;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:min(30vw,380px)}' +
       '.wbb b,.wbb button,.wbb .wbb-p{flex:none}' +
       '.wbb button{font:inherit;font-size:12px;cursor:pointer;border-radius:999px;padding:5px 11px;min-height:26px;' +
       'border:1px solid rgba(26,18,4,.35);background:rgba(255,255,255,.28);color:#1A1204}' +
@@ -79,9 +79,23 @@ html.im-ap .nav:not(:has(.nav-r > :not([hidden]):not(.clock):not(#themeBtn):not(
     });
     document.body.appendChild(el);
   }
+  /* Seit 18.12.2026 (Review): im Arbeitsplatz zeigt das Werkzeug kein eigenes Band mehr.
+     Es meldet den Zustand nach oben; der Arbeitsplatz zeigt ihn schmal im Werkzeugkopf und
+     ruft über WBBeispiel.tun('laden'|'leeren') zurück. So verdeckt nichts den Inhalt. */
+  var imAp = false, an0 = false, t0 = '';
+  try { imAp = /[?&]im=arbeitsplatz(&|$)/.test(location.search) && window.parent !== window && !!window.parent.document; } catch (e) { imAp = false; }
+  function melden() {
+    try { window.parent.postMessage({ typ:'wb-beispiel', an:an0, text:t0, laden:typeof o.laden === 'function', leeren:typeof o.leeren === 'function' }, location.origin); } catch (e) {}
+  }
   function setzen(an, opt) {
     o = opt || o || {};
     if (an && schaufenster()) an = false;
+    if (imAp) {
+      var t = an ? (o.text || '') : '';
+      if (an !== an0 || t !== t0) { an0 = !!an; t0 = t; melden(); }
+      document.documentElement.classList.toggle('wbb-an', an0);
+      return;
+    }
     if (!an) { if (el) { el.remove(); el = null; } return; }
     if (!document.body) { document.addEventListener('DOMContentLoaded', function () { setzen(an, o); }, { once: true }); return; }
     if (!el) bauen();
@@ -90,7 +104,9 @@ html.im-ap .nav:not(:has(.nav-r > :not([hidden]):not(.clock):not(#themeBtn):not(
     el.querySelector('[data-wbb="laden"]').hidden = typeof o.laden !== 'function';
     el.querySelector('[data-wbb="leeren"]').hidden = typeof o.leeren !== 'function';
   }
-  window.WBBeispiel = { setzen: setzen, an: function () { return !!el; } };
+  window.WBBeispiel = { setzen: setzen, an: function () { return imAp ? an0 : !!el; },
+    info: function () { return { an:imAp ? an0 : !!el, text:imAp ? t0 : (o.text || ''), laden:typeof o.laden === 'function', leeren:typeof o.leeren === 'function' }; },
+    tun: function (k) { var f = o[k]; if (typeof f === 'function') f(); } };
 })();
 /* ═══ WBBeispiel-Ende ═══ */
 </script>
@@ -331,7 +347,7 @@ html.gfull .wrap{z-index:90}
 .focusbar .filter{flex:0 0 auto;height:36px;max-width:none;width:100%}
 .focusbar .fb-in .fq{flex:1 1 auto;width:auto;min-width:0}
 #fqInfo{margin:0}#fqInfo:empty{display:none}
-.filter.mini{flex:0 0 auto;width:auto;max-width:120px}
+.filter.mini{flex:0 0 auto;width:auto;max-width:170px}
 .fchip{gap:8px;border-color:var(--line-hi);background:var(--amber-soft);max-width:240px}
 .fchip .fdot{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
 .fchip .fx{color:var(--text-3);font-size:12px}
@@ -6787,7 +6803,7 @@ function openTab(t){showPanel(t);DOCK.go(t)}
 function showPanel(t){
   ["arch","if","exp","dyn","fn","files"].forEach(k=>$("#p-"+k).hidden=k!==t);
   try{localStorage.setItem("ap-tab",t)}catch(e){}
-  if(t==="arch"&&S.cy){S.cy.resize();S.cy.fit(undefined,30)}
+  if(t==="arch"&&S.cy)cyFit()
   if(t==="if"){if(S.wkCy){S.wkCy.resize();S.wkCy.fit(undefined,24)}else if(S.wk)drawWk()}
   markX();
 }
@@ -6890,7 +6906,7 @@ addEventListener("resize",closeHelp);addEventListener("scroll",()=>{if(hpBtn&&Da
   new MutationObserver(()=>{const empty=!det.textContent.trim()||!!det.querySelector(":scope > p.empty");pan.hidden=empty}).observe(det,{childList:true,subtree:true,characterData:true});
   $("#dclose").onclick=()=>{det.innerHTML='<p class="empty"></p>';if(S.cy){S.cy.elements().removeClass("faded");S.cy.elements().unselect()}};
   const full=on=>{$("#gsheet").classList.toggle("full",on);document.documentElement.classList.toggle("gfull",on);$("#bFull").setAttribute("aria-pressed",on);$("#bFull").setAttribute("aria-label",on?"Vollbild beenden":"Graph im Vollbild");
-    requestAnimationFrame(()=>{if(S.cy){S.cy.resize();S.cy.fit(undefined,30)}})};
+    requestAnimationFrame(cyFit)};
   $("#bFull").onclick=()=>full(!$("#gsheet").classList.contains("full"));
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!hpBtn&&$("#gsheet").classList.contains("full"))full(false)});
 })();
@@ -7167,6 +7183,7 @@ function renderGraph(){
     ],
     layout:S.dagreOk&&window.cytoscapeDagre?{name:"dagre",rankDir:"LR",nodeSep:36,rankSep:100,edgeSep:18,padding:30}:{name:"breadthfirst",directed:true,padding:30}};
   try{S.cy=cytoscape(opts)}catch(err){opts.layout={name:"cose",padding:30,animate:false};S.cy=cytoscape(opts)}
+  cyOben();
   S.cy.on("tap",e=>{
     const t=e.target;
     if(t===S.cy){S.cy.elements().removeClass("faded");$("#detail").innerHTML='<p class="empty"></p>';return}
@@ -7180,6 +7197,10 @@ function renderGraph(){
   S.cy.on("dbltap",e=>{const t=e.target;if(t===S.cy||!t.isNode())return;const id=t.id();
     if(id.startsWith("G:")){S.collapsed.delete(id.slice(2));renderGraph()}else if(id.startsWith("P:")){S.collapsed.add(id.slice(2));renderGraph()}});
 }
+/* Seit 18.12.2026 (Review): Ist der Graph flacher als die Fläche, steht er oben statt mittig – vorher lag er
+   unter dem sichtbaren Bereich und darüber war alles leer. */
+function cyOben(){if(!S.cy)return;try{const r=S.cy.elements().renderedBoundingBox();if(r.h&&r.y1>40)S.cy.panBy({x:0,y:30-r.y1})}catch(e){}}
+function cyFit(){if(!S.cy)return;S.cy.resize();S.cy.fit(undefined,30);cyOben()}
 function fade(set){set=set.union(set.nodes().ancestors());S.cy.elements().addClass("faded");set.removeClass("faded")}
 /* Nachbarschaft: nur der Knoten und seine Partner bleiben kräftig */
 function hood(n){
@@ -7187,7 +7208,10 @@ function hood(n){
   fade(base.closedNeighborhood().union(base));
 }
 $("#calls").addEventListener("change",renderGraph);$("#gLoops").addEventListener("change",renderGraph);
-$("#bFit").onclick=()=>S.cy&&S.cy.fit(undefined,30);
+$("#bFit").onclick=cyFit;
+/* Seit 18.12.2026 (Review): Ändert sich die Größe der Fläche (Reiter im Arbeitsplatz erscheint, Fenster), neu einpassen – sonst klebte der Graph am unteren Rand. */
+(function(){const el=document.getElementById("cy");if(!el||!window.ResizeObserver)return;let w=0,h=0,tm=null;
+new ResizeObserver(()=>{const nw=el.clientWidth,nh=el.clientHeight;if(!nw||!nh||(Math.abs(nw-w)<8&&Math.abs(nh-h)<8))return;w=nw;h=nh;clearTimeout(tm);tm=setTimeout(cyFit,120);}).observe(el);})();
 $("#lvl").addEventListener("change",e=>{const v=e.target.value;if(v==="mix")return;try{localStorage.setItem("sp-lvl",v)}catch(x){}
   S.collapsed=new Set();if(v==="1")multiGroups().forEach(g=>S.collapsed.add(g));renderGraph();$("#detail").innerHTML='<p class="empty"></p>';toast(v==="1"?"Stufe 1: Cluster zugeklappt":"Stufe 2: Cluster aufgeklappt")});
 const reTheme=()=>{if(S.model){renderGraph();if(S.wkCy)drawWk()}};
@@ -8966,4 +8990,33 @@ d.addEventListener('toggle',function(){try{localStorage.setItem('sp-einst',d.ope
   window.WBZeit = { auf:auf, zu:zu, laeuft:laeuft, offen:function(){ return !!feld; } };
 })();
 /* ═══ WBZeit-Ende */</script>
+<script>/* ═══ WBDockUnterpunkte-Block ═══
+   Seit 18.12.2026 (Maik, Review): Im Arbeitsplatz (?im=arbeitsplatz) lag die eigene Kugel-Leiste unten
+   über Diagrammen und Kennzahlen. Dort ruht sie jetzt; die Ansichten stehen wie beim KapazitätenPlaner
+   im Wasserfeld an der Dock-Kugel des Arbeitsplatzes (window.wbUnterpunkte, gleiche Herkunft).
+   Allein geöffnet bleibt die Leiste wie bisher. */
+(function(){
+  try { if (!/[?&]im=arbeitsplatz(&|$)/.test(location.search) || window.parent === window) return; } catch (e) { return; }
+  var st = document.createElement('style');
+  st.textContent = 'html.im-ap #dock{display:none!important}';
+  (document.head || document.documentElement).appendChild(st);
+  function knoepfe(){ return [].slice.call(document.querySelectorAll('#drow .dock-btn')); }
+  function melden(){ try { window.parent.postMessage({ typ:'wb-unterpunkte' }, location.origin); } catch (e) {} }
+  window.wbUnterpunkte = {
+    liste: function(){
+      return [{ titel:'', punkte: knoepfe().map(function(b, i){
+        return { key:String(i), name:b.getAttribute('data-label') || b.getAttribute('aria-label') || '', zahl:0, an:b.classList.contains('is-active') };
+      }) }];
+    },
+    zeige: function(k){ var b = knoepfe()[+k]; if (b) b.click(); }
+  };
+  function beobachten(){
+    var row = document.getElementById('drow'); if (!row) return;
+    new MutationObserver(melden).observe(row, { attributes:true, subtree:true, attributeFilter:['class'] });
+    melden();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', beobachten); else beobachten();
+})();
+/* ═══ WBDockUnterpunkte-Ende ═══ */</script>
+
 </body></html>
