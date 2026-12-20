@@ -586,6 +586,62 @@ footer.foot a:hover{color:var(--text)}
 .lvl.fc{color:var(--over)}.lvl.cl{color:var(--amber-text,var(--amber))}
 .stat.lnk{border-bottom:0;font-size:12.5px;color:var(--red-ink)}
 .sheet .sheet{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;background:var(--film)}
+/* Anforderungen an der Architektur (seit 20.12.2026) */
+:root{--rq-l2:var(--free-ink);--rq-l3:var(--info);--rq-l4:#B79CF0;--rq-pfeil:var(--line-strong)}
+:root[data-theme="light"]{--rq-l4:#7A5CC8}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--rq-l4:#7A5CC8}}
+.rq-lede{margin:2px 0 0;max-width:80ch;font-size:13px}
+.rq-kopf{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0 6px}
+.rq-seg{display:flex;padding:3px;border:1px solid var(--glass-edge);border-radius:100px;background:var(--film);gap:3px}
+.rq-seg button{white-space:nowrap;border:0;background:none;border-radius:100px;padding:0 14px;min-height:36px;font-weight:600;font-size:13.5px;color:var(--text-2);cursor:pointer}
+.rq-seg button[aria-pressed="true"]{color:var(--ink,#12171F)}
+.rq-seg button[aria-pressed="true"][data-rq-e="2"]{background:var(--rq-l2)}.rq-seg button[aria-pressed="true"][data-rq-e="3"]{background:var(--rq-l3)}.rq-seg button[aria-pressed="true"][data-rq-e="4"]{background:var(--rq-l4)}
+:root[data-theme="light"] .rq-seg button[aria-pressed="true"]{color:#fff}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .rq-seg button[aria-pressed="true"]{color:#fff}}
+.rq-pfad{font-size:13px;color:var(--text-3);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rq-pfad button{border:0;background:none;padding:0;color:var(--info);text-decoration:underline;cursor:pointer;font-size:13px}
+.rq-pfad select{height:30px;font-size:13px}
+.rq-hi{margin-left:auto}
+.rq-buehne{position:relative;margin-top:10px;border:1px solid var(--line);border-radius:15px;padding:24px 20px;overflow-x:auto;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px,var(--film)}
+.rq-spalten{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,240px);gap:96px;justify-content:space-between;align-items:center;min-width:max-content;z-index:1}
+.rq-spalte{display:flex;flex-direction:column;gap:18px}
+svg.rq-kanten{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+svg.rq-kanten.oben{z-index:2}
+svg.rq-kanten path{fill:none;stroke:var(--rq-pfeil);stroke-width:1.6}
+svg.rq-kanten path.ruft{stroke-dasharray:4 4}
+svg.rq-kanten path.hi{stroke:var(--amber);stroke-width:2.4}
+svg.rq-kanten text{font:10.5px var(--mono);fill:var(--text-2);paint-order:stroke;stroke:var(--surface-solid);stroke-width:4px}
+.rq-obj{width:100%;max-width:250px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--surface-solid);box-shadow:var(--shadow)}
+.rq-obj.if{border-style:dashed;border-radius:22px}
+.rq-obj.gross{min-height:130px}
+.rq-obj.betr{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+.rq-ok{padding:9px 12px 7px}
+.rq-ok small{display:block;font:10.5px var(--mono);color:var(--text-3);letter-spacing:.04em}
+.rq-ok b{font-size:14.5px;overflow-wrap:anywhere}
+.rq-ok .rein{display:block;margin-top:3px;border:0;background:none;padding:0;font-size:12px;color:var(--info);text-decoration:underline;cursor:pointer}
+.rq-anf{display:flex;align-items:center;gap:6px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:7px 12px;font-size:12.5px;color:var(--text-2);text-align:left;cursor:pointer;min-height:34px}
+.rq-n{font:600 11px var(--mono);border-radius:6px;padding:1px 6px;white-space:nowrap;flex:none}
+.rq-n.e2{background:color-mix(in srgb,var(--rq-l2) 18%,transparent);color:var(--rq-l2)}
+.rq-n.e3{background:color-mix(in srgb,var(--rq-l3) 18%,transparent);color:var(--rq-l3)}
+.rq-n.e4{background:color-mix(in srgb,var(--rq-l4) 18%,transparent);color:var(--rq-l4)}
+.rq-anf .b{margin-left:auto;font:11px var(--mono);color:var(--amber-text,var(--amber));white-space:nowrap}
+.rq-liste{display:none;border-top:1px dashed var(--line);padding:4px 10px 8px}
+.rq-obj.offen .rq-liste{display:block}
+.rq-r{padding:6px 2px;border-bottom:1px solid var(--line);font-size:12.5px}
+.rq-r:last-of-type{border-bottom:0}
+.rq-r .id{font:600 11px var(--mono);color:var(--text-2)}
+.rq-r .t{display:block;color:var(--text);line-height:1.4}
+.rq-r .tg{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.rq-tag{font:10.5px var(--mono);border:1px solid var(--line);border-radius:100px;padding:0 6px;color:var(--text-2);background:var(--film)}
+.rq-tag.b{color:var(--amber-text,var(--amber));background:var(--amber-soft);border-color:var(--line-hi)}
+.rq-neu{border:1px dashed var(--line-strong);background:none;border-radius:100px;padding:3px 10px;font-size:12px;margin-top:6px;color:var(--text-2);cursor:pointer;min-height:28px}
+.rq-ohne{margin-top:10px;font-size:13px;color:var(--text-2)}
+.rq-ohne summary{cursor:pointer}
+.rq-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text-3);margin-top:10px}
+.rq-leg i{display:inline-block;width:18px;height:12px;border:1.5px solid var(--line-strong);border-radius:4px;vertical-align:-1px;margin-right:5px}
+.rq-leg i.if{border-style:dashed;border-radius:8px}.rq-leg i.betr{border-color:var(--amber)}
+@media (max-width:640px){.rq-hi{margin-left:0}.rq-spalten{gap:44px;grid-auto-columns:minmax(170px,220px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style>
 
@@ -627,7 +683,7 @@ footer.foot a:hover{color:var(--text)}
   </section>
 
 
-  <div class="tabcount" aria-hidden="true"><span id="c-arch"></span><span id="c-if"></span><span id="c-exp"></span><span id="c-dyn"></span><span id="c-files"></span></div>
+  <div class="tabcount" aria-hidden="true"><span id="c-arch"></span><span id="c-req"></span><span id="c-if"></span><span id="c-exp"></span><span id="c-dyn"></span><span id="c-files"></span></div>
 
   <section class="panel" id="p-arch" role="tabpanel" aria-labelledby="t-arch">
     <div class="archgrid">
@@ -660,6 +716,29 @@ footer.foot a:hover{color:var(--text)}
           <span>Eigenen Cluster bilden: „Auswählen“, FCs antippen (am Rechner auch Umschalt + Ziehen), dann „Als Cluster zusammenfassen“</span>
         </div></template>
       </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-req" role="tabpanel" aria-labelledby="t-req" hidden>
+    <div class="sheet rq-sheet">
+      <div class="row">
+        <div><span class="t-idx">SWE.1 · Anforderungen an der Architektur</span><h2>Anforderungen</h2></div>
+        <div class="btns"><button class="pill" type="button" id="rqFit" hidden>Alle zuklappen</button></div>
+      </div>
+      <div class="rq-kopf">
+        <div class="rq-seg" role="group" aria-label="Sicht">
+          <button type="button" data-rq-e="2" aria-pressed="false">System · L2</button>
+          <button type="button" data-rq-e="3" aria-pressed="false">Cluster · L3</button>
+          <button type="button" data-rq-e="4" aria-pressed="false">Funktion · L4</button>
+        </div>
+        <span class="rq-pfad" id="rqPfad"></span>
+        <label class="toggle rq-hi" id="rqHiL" hidden><input type="checkbox" id="rqHi" checked> <span id="rqHiT"></span></label>
+      </div>
+      <p class="lede">Die Blöcke und Pfeile kommen aus dem C-Code und der PaVaSt, die Anforderungen aus dem Anforderungsbuch (je Issue im Reiter Aufträge). Eine L2 hängt an ihrer Signalgruppe oder, über ihre Signale, an der passenden Gruppe der Systemgrenze, sonst am Steuergerät. Eine L3 hängt an ihrem Cluster, sonst an dem Cluster, der ihre Signale schreibt. Eine L4 hängt an ihrer Funktion, sonst an der Funktion, die ihre Signale schreibt. „+ L… hier anlegen“ öffnet im Anforderungsbuch eine neue Anforderung im aktiven Issue, mit Cluster, Funktion, Signalen und Signalgruppe dieses Blocks vorbelegt.</p>
+      <p class="sub rq-lede" id="rqLede"></p>
+      <div class="rq-buehne" id="rqBuehne"><svg class="rq-kanten" id="rqKanten" aria-hidden="true"></svg><svg class="rq-kanten oben" id="rqLabels" aria-hidden="true"></svg><div class="rq-spalten" id="rqSpalten"></div></div>
+      <div id="rqOhne"></div>
+      <div class="rq-leg"><span><i></i>Block aus dem C-Code</span><span><i class="if"></i>Signalgruppe (SystemInterface)</span><span><i class="betr"></i>betroffen vom aktiven Issue</span><span>Pfeil: Signal vom Schreiber zum Leser</span></div>
     </div>
   </section>
 
@@ -845,6 +924,8 @@ footer.foot a:hover{color:var(--text)}
   <div class="dock-row" id="drow">
     <button class="dock-btn is-active" type="button" data-tab="arch" data-label="Architektur" data-acc="#F2B33D" aria-label="Architektur" aria-pressed="true">
       <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8.4 6h7.2M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/></svg></button>
+    <button class="dock-btn" type="button" data-tab="req" data-label="Anforderungen" data-acc="#9FD36B" aria-label="Anforderungen" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/><path d="M14 4.5h6M14 7.5h4M4 14.5h6M4 17.5h4"/></svg></button>
     <button class="dock-btn" type="button" data-tab="if" data-label="Schnittstellen" data-acc="#63D9C4" aria-label="Schnittstellen" aria-pressed="false">
       <svg viewBox="0 0 24 24"><path d="M4 8h12M12.5 4.5 16 8l-3.5 3.5"/><path d="M20 16H8M11.5 12.5 8 16l3.5 3.5"/></svg></button>
     <button class="dock-btn" type="button" data-tab="exp" data-label="Exportliste" data-acc="#EE8E6A" aria-label="Exportliste" aria-pressed="false">
@@ -6817,9 +6898,10 @@ const DOCK=(function(){
 })();
 function openTab(t){showPanel(t);DOCK.go(t)}
 function showPanel(t){
-  ["arch","if","exp","dyn","fn","files"].forEach(k=>$("#p-"+k).hidden=k!==t);
+  ["arch","req","if","exp","dyn","fn","files"].forEach(k=>$("#p-"+k).hidden=k!==t);
   try{localStorage.setItem("ap-tab",t)}catch(e){}
   if(t==="arch"&&S.cy)cyFit()
+  if(t==="req")renderRq();
   if(t==="if"){if(S.wkCy){S.wkCy.resize();S.wkCy.fit(undefined,24)}else if(S.wk)drawWk()}
   markX();
 }
@@ -6837,7 +6919,7 @@ function run(){
   computeGroups();initCollapse();S.expOpen.clear();S.expShut.clear();S.expLimit=200;S.ifLimit=300;
   if(S.focus&&!focusOptions().some(o=>o.type===S.focus.type&&o.name===S.focus.name))S.focus=null;
   try{S.loops=findLoops()}catch(err){console.warn(err);S.loops={loops:[],selfs:[]}}$("#gLoopsL").hidden=!S.loops.loops.length;if(!S.loops.loops.length)$("#gLoops").checked=false;
-  try{sifVormerkungen()}catch(e){}renderStats();renderCfg();renderFocus();renderGraph();renderIf();sifRender();drawSysIf();if(S.wkCy){S.wkCy.destroy();S.wkCy=null}renderWkList();renderExp();renderDyn();renderFn();renderFiles();
+  try{sifVormerkungen()}catch(e){}renderStats();renderCfg();renderFocus();renderGraph();renderIf();sifRender();drawSysIf();if(S.wkCy){S.wkCy.destroy();S.wkCy=null}renderWkList();renderExp();renderDyn();renderFn();try{renderRq()}catch(err){console.warn(err)}renderFiles();
   try{spiegeln()}catch(err){console.warn(err)}
   $("#detail").innerHTML='<p class="empty"></p>';
 }
@@ -8145,6 +8227,193 @@ function renderFn(){
   el.querySelectorAll("[data-fmsg]").forEach(x=>x.addEventListener("click",()=>{$("#fnQ").value=x.dataset.fmsg;renderFn()}));
 }
 ["fnQ","fnExt","fnCal"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener(id==="fnQ"?"input":"change",renderFn)});
+
+/* ===== Anforderungen an der Architektur (seit 20.12.2026, Maik) =====
+   Den Schaltplan aus Sicht der Systemanforderungen (L2), der Cluster-Anforderungen (L3) oder der
+   Funktionsanforderungen (L4) sehen: Blöcke und Signale aus dem C-Code, an jedem Block zum Aufklappen
+   die Anforderungen aus dem Anforderungsbuch (Lesekopie wb-anforderungsbuch-data, Aufträge).
+   Zuordnung: L2 an Signalgruppe (ifs) oder per Signal, sonst am Steuergerät. L3 am Cluster (cl),
+   über eine Signalgruppe der Clustergrenze oder über geschriebene Signale. L4 an der Funktion (fn)
+   oder über geschriebene Signale. „+ L… hier anlegen“ legt eine Vorlage in wb-anf-neu ab und
+   öffnet das Anforderungsbuch, das daraus den Dialog „Neue L…“ im aktiven Issue füllt. */
+const RQ={e:3,cl:"",offen:new Set(),hi:true,sicht:null};
+try{const v=JSON.parse(localStorage.getItem("sp-rq")||"null");if(v){if([2,3,4].includes(v.e))RQ.e=v.e;RQ.cl=v.cl||"";RQ.hi=v.hi!==false}}catch(e){}
+function rqMerken(){try{localStorage.setItem("sp-rq",JSON.stringify({e:RQ.e,cl:RQ.cl,hi:RQ.hi}))}catch(e){}}
+function rqAktiv(){try{const a=JSON.parse(localStorage.getItem("wb-aktiver-auftrag")||"null");return a&&a.id?a:null}catch(e){return null}}
+function rqLesen(){
+  let k=null;try{k=JSON.parse(localStorage.getItem("wb-anforderungsbuch-data")||"null")}catch(e){}
+  const m=new Map(),au=(k&&k.auftraege)||{};
+  for(const iid of Object.keys(au))for(const r of (au[iid].reqs||[])){
+    if(!r||!r.id||![2,3,4].includes(+r.ebene))continue;
+    const v=m.get(r.id);
+    if(v){v.auf.push({iid,art:r.art});if(!v.cl&&r.cl)v.cl=r.cl;if(!v.fn&&r.fn)v.fn=r.fn;
+      v.sig=[...new Set([...v.sig,...(r.sig||[])])];v.ifs=[...new Set([...v.ifs,...(r.ifs||[])])];continue}
+    m.set(r.id,{id:r.id,e:+r.ebene,t:r.t||"",cl:r.cl||"",fn:String(r.fn||"").replace(/\(\)$/,""),sig:(r.sig||[]).slice(),ifs:(r.ifs||[]).slice(),auf:[{iid,art:r.art}]});
+  }
+  return [...m.values()];
+}
+const rqSigText=L=>{L=[...new Set(L)].sort();return L.length?L[0]+(L.length>1?" +"+(L.length-1):""):""};
+/* Spalten über den längsten Weg; Rückkanten (Kreise) zählen nicht */
+function rqSchichten(knoten,kanten){
+  const aus=new Map(knoten.map(k=>[k,[]]));kanten.forEach(([a,b])=>{if(a!==b&&aus.has(a)&&aus.has(b))aus.get(a).push(b)});
+  const st=new Map(),ok=[];
+  const dfs=n=>{st.set(n,1);for(const b of aus.get(n)){if(!st.has(b))dfs(b);if(st.get(b)===2)ok.push([n,b])}st.set(n,2)};
+  knoten.forEach(n=>{if(!st.has(n))dfs(n)});
+  const col=new Map(knoten.map(k=>[k,0]));
+  for(let i=0;i<knoten.length;i++){let w=false;for(const [a,b] of ok)if(col.get(a)+1>col.get(b)){col.set(b,col.get(a)+1);w=true}if(!w)break}
+  return col;
+}
+/* Sicht bauen: Spalten von Objekten, Kanten [von, nach, Beschriftung, Klasse], Anforderungen je Objekt */
+function rqBauen(){
+  const M=S.model,L=sifListe(),A=rqLesen().filter(r=>r.e===RQ.e),G=sifGrenzen(),o=[],ka=[],zu=new Map(),ohne=[];
+  const an=(id,r)=>{if(!zu.has(id))zu.set(id,[]);zu.get(id).push(r)};
+  /* Systemgrenze: Gruppen plus „ohne Gruppe“ */
+  const grenze=ri=>{const g=G.get("system|"+ri+"|"),alle=g?[...g.sig]:[],gr=L.filter(f=>f.ebene==="system"&&f.richtung===ri&&f.signale.length);
+    const frei=alle.filter(m=>!gr.some(f=>f.signale.includes(m)));
+    const l=gr.map(f=>({id:"if:"+f.id,k:"if",n:f.name,u:"Signalgruppe · "+(ri==="ein"?"Eingang":"Ausgang")+" · "+f.id,sig:f.signale.slice(),ifid:f.id}));
+    if(frei.length)l.push({id:"frei:"+ri,k:"if",n:frei.length+" Signal"+(frei.length===1?"":"e")+" ohne Gruppe",u:(ri==="ein"?"Eingang":"Ausgang")+" · unter Schnittstellen gruppieren",sig:frei,frei:true});
+    return l};
+  const ein=grenze("ein"),aus=grenze("aus");
+  const clOf=n=>sifCl(n),compsIn=cl=>[...M.comps.keys()].filter(n=>clOf(n)===cl);
+  const prodCl=m=>[...new Set((M.prov.get(m)||[]).map(clOf))];
+  if(RQ.e===2){
+    o.push(ein,[{id:"sg",k:"gross",n:"Steuergerät",u:"Systemgrenze · "+M.comps.size+" FC"+(M.comps.size===1?"":"s")}],aus);
+    ein.forEach(x=>ka.push([x.id,"sg",rqSigText(x.sig)]));aus.forEach(x=>ka.push(["sg",x.id,rqSigText(x.sig)]));
+    const gr=[...ein,...aus];
+    for(const r of A){let z=gr.find(x=>x.ifid&&r.ifs.includes(x.ifid));
+      if(!z&&r.sig.length){let best=0;for(const x of gr){const n=r.sig.filter(m=>x.sig.includes(m)).length;if(n>best){best=n;z=x}}}
+      an(z?z.id:"sg",r)}
+  }else if(RQ.e===3){
+    const cls=[...new Set([...M.comps.keys()].map(clOf))].sort(),paar=new Map(),grW=new Map();
+    for(const f of M.flows){if(f.from===ENV)continue;const a=clOf(f.from),b=clOf(f.to);if(a===b)continue;const k=a+"\u0001"+b;if(!paar.has(k))paar.set(k,new Set());paar.get(k).add(f.m)}
+    const col=rqSchichten(cls,[...paar.keys()].map(k=>k.split("\u0001")));
+    const n=Math.max(0,...col.values())+1,sp=Array.from({length:n},()=>[]);
+    const fcs=cl=>compsIn(cl).length;
+    cls.forEach(c=>sp[col.get(c)].push({id:"cl:"+c,n:c,u:"Cluster · "+fcs(c)+" FC"+(fcs(c)===1?"":"s"),rein:c}));
+    o.push(ein,...sp,aus);
+    /* Grenzgruppen der Cluster: Beschriftung mit dem Gruppennamen, wenn eine Gruppe die Kante ganz trägt */
+    const clGr=L.filter(f=>f.ebene==="cluster"&&f.richtung==="aus");
+    for(const [k,s] of paar){const [a,b]=k.split("\u0001"),sig=[...s],g=clGr.find(f=>f.cluster===a&&sig.every(m=>f.signale.includes(m)));ka.push(["cl:"+a,"cl:"+b,g?g.name:rqSigText(sig)])}
+    for(const x of ein){const zi=new Map();for(const f of M.flows)if(f.from===ENV&&x.sig.includes(f.m)){const c=clOf(f.to);if(!zi.has(c))zi.set(c,new Set());zi.get(c).add(f.m)}
+      for(const [c,s] of zi)ka.push([x.id,"cl:"+c,rqSigText([...s])])}
+    for(const x of aus){const vo=new Map();for(const m of x.sig)for(const c of prodCl(m)){if(!vo.has(c))vo.set(c,new Set());vo.get(c).add(m)}
+      for(const [c,s] of vo)ka.push(["cl:"+c,x.id,rqSigText([...s])])}
+    const clNorm=new Map(cls.map(c=>[c.toLowerCase(),c]));
+    for(const r of A){let c=r.cl&&clNorm.get(r.cl.toLowerCase());
+      if(!c){const f=L.find(g=>g.ebene==="cluster"&&r.ifs.includes(g.id));if(f&&clNorm.has(String(f.cluster).toLowerCase()))c=clNorm.get(String(f.cluster).toLowerCase())}
+      if(!c&&r.sig.length){const z=new Map();r.sig.forEach(m=>prodCl(m).forEach(k=>z.set(k,(z.get(k)||0)+1)));let best=0;for(const [k,v] of z)if(v>best){best=v;c=k}}
+      if(c)an("cl:"+c,r);else ohne.push(r)}
+  }else{
+    const cls=[...new Set([...M.comps.keys()].map(clOf))].sort();
+    if(!RQ.cl||!cls.includes(RQ.cl)){const z=new Map();A.forEach(r=>{if(r.cl)z.set(r.cl,(z.get(r.cl)||0)+1)});RQ.cl=[...z.keys()].find(c=>cls.includes(c))||cls.find(c=>compsIn(c).some(n=>M.comps.get(n).funcs.length))||cls[0]||""}
+    const cl=RQ.cl,cs=new Set(compsIn(cl)),fm=new Map();
+    for(const n of cs)for(const f of M.comps.get(n).funcs)if(!fm.has(f.name))fm.set(f.name,f);
+    const mitR=new Set(A.filter(r=>r.fn).map(r=>r.fn));
+    const fns=[...fm.values()].filter(f=>f.R.size||f.W.size||mitR.has(f.name));
+    const weg=fm.size-fns.length,names=new Set(fns.map(f=>f.name)),e2=[],paar=new Map();
+    for(const a of fns)for(const b of fns){if(a===b)continue;const s=[...a.W].filter(m=>b.R.has(m));
+      if(s.length){paar.set(a.name+"\u0001"+b.name,s);e2.push([a.name,b.name])}else if(a.calls.has(b.name)){e2.push([a.name,b.name]);paar.set(a.name+"\u0001"+b.name,null)}}
+    const col=rqSchichten(fns.map(f=>f.name),e2),n=Math.max(0,...col.values())+1,sp=Array.from({length:n},()=>[]);
+    const ras=f=>{const r=[...new Map((M.reach.get(f.name)||[]).map(x=>[x.r.txt,1])).keys()];return r.length?" · "+r.slice(0,2).join(", "):""};
+    fns.sort((a,b)=>a.name.localeCompare(b.name)).forEach(f=>sp[col.get(f.name)].push({id:"fn:"+f.name,n:f.name+"()",u:"Funktion"+(f.isStatic?" · static":"")+ras(f),fn:f.name,sig:[...f.R,...f.W]}));
+    /* Eingänge je Quelle (anderer Cluster oder Signalgruppe der Systemgrenze), Ausgänge je Abnehmer */
+    const sysEin=(G.get("system|ein|")||{sig:new Set()}).sig,sysAusS=(G.get("system|aus|")||{sig:new Set()}).sig;
+    const quelle=m=>{const p=M.prov.get(m)||[];if(p.length&&p.some(x=>!cs.has(x)))return "Cluster "+clOf(p.find(x=>!cs.has(x)));
+      if(!sysEin.has(m))return null;const g=L.find(f=>f.ebene==="system"&&f.richtung==="ein"&&f.signale.includes(m));return g?g.name:"Systemeingang"};
+    const qm=new Map(),zm=new Map();
+    for(const f of fns)for(const m of f.R){const q=quelle(m);if(!q)continue;if(!qm.has(q))qm.set(q,new Map());const x=qm.get(q);if(!x.has(f.name))x.set(f.name,new Set());x.get(f.name).add(m)}
+    for(const fl of M.flows){if(fl.from===ENV||!cs.has(fl.from)||cs.has(fl.to))continue;const z="Cluster "+clOf(fl.to);
+      for(const f of fns)if(f.W.has(fl.m)){if(!zm.has(z))zm.set(z,new Map());const x=zm.get(z);if(!x.has(f.name))x.set(f.name,new Set());x.get(f.name).add(fl.m)}}
+    const sysAus=L.filter(f=>f.ebene==="system"&&f.richtung==="aus");
+    for(const f of fns)for(const m of f.W){if(!sysAusS.has(m))continue;const g=sysAus.find(x=>x.signale.includes(m)),z=g?g.name:"Systemausgang";
+      if(!zm.has(z))zm.set(z,new Map());const x=zm.get(z);if(!x.has(f.name))x.set(f.name,new Set());x.get(f.name).add(m)}
+    const qa=[...qm.keys()].sort().map((q,i)=>({id:"q:"+i,k:"if",n:q,u:"Eingang",sig:[...new Set([...qm.get(q).values()].flatMap(s=>[...s]))]}));
+    const za=[...zm.keys()].sort().map((z,i)=>({id:"z:"+i,k:"if",n:z,u:"Ausgang",sig:[...new Set([...zm.get(z).values()].flatMap(s=>[...s]))]}));
+    [...qm.keys()].sort().forEach((q,i)=>{for(const [fn,s] of qm.get(q))ka.push(["q:"+i,"fn:"+fn,rqSigText([...s])])});
+    [...zm.keys()].sort().forEach((z,i)=>{for(const [fn,s] of zm.get(z))ka.push(["fn:"+fn,"z:"+i,rqSigText([...s])])});
+    for(const [k,s] of paar){const [a,b]=k.split("\u0001");ka.push(["fn:"+a,"fn:"+b,s?rqSigText(s):"ruft",s?"":"ruft"])}
+    o.push(qa,...sp,za);
+    RQ.weg=weg;RQ.cls=cls;
+    const fnNorm=new Map([...names].map(x=>[x.toLowerCase(),x]));
+    for(const r of A){let f=r.fn&&fnNorm.get(r.fn.toLowerCase());
+      if(!f&&r.sig.length){let best=0;for(const x of fns){const n=r.sig.filter(m=>x.W.has(m)).length;if(n>best){best=n;f=x.name}}}
+      if(f)an("fn:"+f,r);else if(!r.cl||r.cl.toLowerCase()===cl.toLowerCase())ohne.push(r)}
+  }
+  return {sp:o.filter(s=>s.length),ka,zu,ohne};
+}
+function renderRq(){
+  const box=$("#rqSpalten");if(!box)return;
+  const M=S.model,ak=rqAktiv(),alle=rqLesen();
+  const cnt=$("#c-req");if(cnt)cnt.textContent=alle.length?String(alle.length):"";
+  document.querySelectorAll("[data-rq-e]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.rqE===RQ.e)));
+  $("#rqHiL").hidden=!ak;if(ak){$("#rqHi").checked=RQ.hi;$("#rqHiT").textContent="Kette von "+ak.id+" hervorheben"}
+  const hi=!!ak&&RQ.hi,betr=r=>hi&&r.auf.some(x=>x.iid===ak.id);
+  if(!M||!M.comps.size){box.innerHTML="";$("#rqKanten").innerHTML="";$("#rqLabels").innerHTML="";$("#rqPfad").textContent="";$("#rqOhne").innerHTML="";
+    $("#rqLede").textContent="Noch keine Dateien eingelegt. Die Blöcke kommen aus dem C-Code und der PaVaSt.";RQ.sicht=null;return}
+  const V=RQ.sicht=rqBauen(),E=RQ.e;
+  const pfad=E===2?"Steuergerät":E===3?'<button type="button" data-rq-zu="2">Steuergerät</button> › Cluster':
+    '<button type="button" data-rq-zu="2">Steuergerät</button> › <button type="button" data-rq-zu="3">Cluster</button> › <select class="filter mini" id="rqCl" aria-label="Cluster">'+(RQ.cls||[]).map(c=>`<option${c===RQ.cl?" selected":""}>${esc(c)}</option>`).join("")+"</select>";
+  $("#rqPfad").innerHTML=pfad;
+    $("#rqLede").textContent=(E===2?"Systemsicht: das Steuergerät als ein Block, links die eingehenden, rechts die ausgehenden Signalgruppen. Hier hängen die Systemanforderungen (L2).":
+    E===3?"Clustersicht: die Cluster und die Signale zwischen ihnen. Hier hängen die Cluster-Anforderungen (L3). „Funktionen ansehen“ geht eine Ebene tiefer.":
+    "Funktionssicht im Cluster "+RQ.cl+": die C-Funktionen und die Signale zwischen ihnen. Hier hängen die Funktionsanforderungen (L4)."+(RQ.weg?" "+RQ.weg+" Funktion"+(RQ.weg===1?"":"en")+" ohne Signale ausgeblendet.":""))+
+    (alle.length?"":" Noch keine Anforderungen: Sie entstehen im Anforderungsbuch je Issue (Reiter Aufträge).");
+  box.innerHTML=V.sp.map(sp=>`<div class="rq-spalte">${sp.map(x=>{
+    const rs=V.zu.get(x.id)||[],nb=rs.filter(betr).length,auf=RQ.offen.has(x.id);
+    const kannNeu=!x.frei&&!(E===4&&x.k==="if");
+    return `<div class="rq-obj${x.k?" "+x.k:""}${nb?" betr":""}${auf?" offen":""}" data-rq-id="${esc(x.id)}">
+      <div class="rq-ok"><small>${esc(x.u)}</small><b>${esc(x.n)}</b>${x.rein?`<button type="button" class="rein" data-rq-rein="${esc(x.rein)}">Funktionen ansehen ›</button>`:""}</div>
+      ${kannNeu||rs.length?`<button type="button" class="rq-anf" data-rq-auf="${esc(x.id)}" aria-expanded="${auf}"><span class="rq-n e${E}">${rs.length} L${E}</span>${rs.length?(auf?"zuklappen":"Anforderungen zeigen"):(auf?"zuklappen":"noch keine")}${nb?`<span class="b">${nb} betroffen</span>`:""}</button>`:""}
+      <div class="rq-liste">${rs.map(r=>rqZeile(r,betr(r),ak)).join("")}${kannNeu?`<button type="button" class="rq-neu" data-rq-neu="${esc(x.id)}">+ L${E} hier anlegen</button>`:""}</div></div>`}).join("")}</div>`).join("");
+  $("#rqOhne").innerHTML=V.ohne.length?`<details class="rq-ohne"><summary>${V.ohne.length} L${E} ohne passenden Block${E===4?" in "+esc(RQ.cl):""}</summary>${V.ohne.map(r=>rqZeile(r,betr(r),ak)).join("")}</details>`:"";
+  box.querySelectorAll("[data-rq-auf]").forEach(b=>b.onclick=()=>{const id=b.dataset.rqAuf;RQ.offen.has(id)?RQ.offen.delete(id):RQ.offen.add(id);renderRq()});
+  box.querySelectorAll("[data-rq-rein]").forEach(b=>b.onclick=()=>{RQ.e=4;RQ.cl=b.dataset.rqRein;rqMerken();renderRq()});
+  box.querySelectorAll("[data-rq-neu]").forEach(b=>b.onclick=()=>rqNeu(b.dataset.rqNeu));
+  $("#rqPfad").querySelectorAll("[data-rq-zu]").forEach(b=>b.onclick=()=>{RQ.e=+b.dataset.rqZu;rqMerken();renderRq()});
+  const sel=$("#rqCl");if(sel)sel.onchange=()=>{RQ.cl=sel.value;rqMerken();renderRq()};
+  requestAnimationFrame(rqKanten);
+}
+function rqZeile(r,b,ak){
+  const art=b?(r.auf.find(x=>x.iid===ak.id)||{}).art:"";
+  return `<div class="rq-r"><span class="id">${esc(r.id)}</span><span class="t">${esc(r.t)}</span><span class="tg">${b?`<span class="rq-tag b">${art==="betroffen"?"betroffen":"neu"} · ${esc(ak.id)}</span>`:""}${r.sig.slice(0,3).map(m=>`<span class="rq-tag">${esc(m)}</span>`).join("")}${r.sig.length>3?`<span class="rq-tag">+${r.sig.length-3}</span>`:""}</span></div>`;
+}
+function rqKanten(){
+  const V=RQ.sicht,svg=$("#rqKanten"),lab=$("#rqLabels"),bu=$("#rqBuehne");if(!V||!svg||!bu||bu.offsetParent===null)return;
+  const B=bu.getBoundingClientRect(),sl=bu.scrollLeft,ak=rqAktiv(),hi=!!ak&&RQ.hi;
+  const box=id=>{const el=bu.querySelector(`.rq-obj[data-rq-id="${CSS.escape(id)}"]`);return el&&el.getBoundingClientRect()};
+  const betr=id=>hi&&(V.zu.get(id)||[]).some(r=>r.auf.some(x=>x.iid===ak.id));
+  const L=[],schon=new Set(),sp=new Map();V.sp.forEach((c,i)=>c.forEach(o=>sp.set(o.id,i)));
+  svg.innerHTML='<defs><marker id="rqSp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--text-3)"/></marker></defs>'+
+    V.ka.map(([a,b,l,k])=>{const P=box(a),Q=box(b);if(!P||!Q)return "";
+      let x1=P.right-B.left+sl,y1=P.top+Math.min(P.height,56)/2-B.top,x2=Q.left-B.left+sl-2,y2=Q.top+Math.min(Q.height,56)/2-B.top;
+      if(x2<x1){x1=P.left-B.left+sl;x2=Q.right-B.left+sl+2} /* Rückkante */
+      const m=(x1+x2)/2,h=betr(a)&&betr(b),ym=(y1+y2)/2-6;
+      /* Beschriftung nur zwischen Nachbarspalten (sonst läge sie auf einem Block), gleiche nur einmal */
+      const nah=Math.abs(sp.get(a)-sp.get(b))===1,key=Math.round(m/8)+"|"+Math.round(ym/14)+"|"+l;
+      if(l&&nah&&!schon.has(key)){schon.add(key);L.push(`<text x="${m}" y="${ym}" text-anchor="middle">${esc(l)}</text>`)}
+      return `<path class="${[h?"hi":"",k||""].join(" ").trim()}" d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" marker-end="url(#rqSp)"><title>${esc(l||"")}</title></path>`}).join("");
+  lab.innerHTML=L.join("");
+}
+/* Vorlage fürs Anforderungsbuch: Ebene, Cluster/Funktion, Signale, Signalgruppe des Blocks */
+function rqNeu(id){
+  const V=RQ.sicht;if(!V)return;
+  const x=V.sp.flat().find(o=>o.id===id);if(!x)return;
+  const v={ebene:RQ.e,quelle:"schaltplan",zeit:Date.now()},ak=rqAktiv();if(ak)v.auftrag=ak.id;
+  if(x.ifid)v.ifs=[x.ifid];
+  if(RQ.e===3&&x.rein)v.cl=x.rein;
+  if(RQ.e===4&&x.fn){v.fn=x.fn;v.cl=RQ.cl;const f=[...S.model.comps.values()].flatMap(c=>c.funcs).find(f=>f.name===x.fn);if(f)v.sig=[...f.W].slice(0,6)}
+  else if(x.sig&&x.sig.length&&x.sig.length<=6)v.sig=x.sig.slice();
+  try{localStorage.setItem("wb-anf-neu",JSON.stringify(v))}catch(e){}
+  const tab=RQ.e===2?"auftraege/system":"auftraege/software";
+  if(window.parent&&window.parent!==window){try{window.parent.postMessage({typ:"wb-oeffnen",id:"anforderungsbuch",tab},location.origin);return}catch(e){}}
+  window.open("../Anforderungsbuch/#"+tab,"_blank");
+  toast("Neue L"+RQ.e+" im Anforderungsbuch geöffnet");
+}
+document.querySelectorAll("[data-rq-e]").forEach(b=>b.addEventListener("click",()=>{RQ.e=+b.dataset.rqE;rqMerken();renderRq()}));
+$("#rqHi").addEventListener("change",e=>{RQ.hi=e.target.checked;rqMerken();renderRq()});
+$("#rqBuehne").addEventListener("scroll",()=>requestAnimationFrame(rqKanten));
+try{new ResizeObserver(()=>rqKanten()).observe($("#rqSpalten"))}catch(e){}
+addEventListener("storage",e=>{if((e.key==="wb-anforderungsbuch-data"||e.key==="wb-aktiver-auftrag"||e.key===SIF_LS)&&S.model)renderRq()});
 
 /* ---- Dateien ---- */
 function renderFiles(){
