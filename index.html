@@ -6837,7 +6837,7 @@ function run(){
   computeGroups();initCollapse();S.expOpen.clear();S.expShut.clear();S.expLimit=200;S.ifLimit=300;
   if(S.focus&&!focusOptions().some(o=>o.type===S.focus.type&&o.name===S.focus.name))S.focus=null;
   try{S.loops=findLoops()}catch(err){console.warn(err);S.loops={loops:[],selfs:[]}}$("#gLoopsL").hidden=!S.loops.loops.length;if(!S.loops.loops.length)$("#gLoops").checked=false;
-  renderStats();renderCfg();renderFocus();renderGraph();renderIf();sifRender();drawSysIf();if(S.wkCy){S.wkCy.destroy();S.wkCy=null}renderWkList();renderExp();renderDyn();renderFn();renderFiles();
+  try{sifVormerkungen()}catch(e){}renderStats();renderCfg();renderFocus();renderGraph();renderIf();sifRender();drawSysIf();if(S.wkCy){S.wkCy.destroy();S.wkCy=null}renderWkList();renderExp();renderDyn();renderFn();renderFiles();
   try{spiegeln()}catch(err){console.warn(err)}
   $("#detail").innerHTML='<p class="empty"></p>';
 }
@@ -7476,6 +7476,23 @@ const SIF_LS="sp-sysif";
 const sifQA=(sel,root)=>[...(root||document).querySelectorAll(sel)];
 function sifListe(){if(!S.sif){let v=null;try{v=JSON.parse(localStorage.getItem(SIF_LS)||"null")}catch(e){}S.sif=Array.isArray(v)?v.filter(f=>f&&f.id&&Array.isArray(f.signale)):[]}return S.sif}
 function sifSpeichern(){try{localStorage.setItem(SIF_LS,JSON.stringify(S.sif||[]))}catch(e){}try{spiegeln()}catch(e){}sifRender();renderGraph()}
+/* Seit 20.12.2026 (Maik): Signalgruppen = SystemInterfaces. Das Anforderungsbuch kann aus den Signalen
+   einer Anforderung eine Gruppe anlegen; sie steht in wb-sif-neu, bis der Schaltplan sie hier übernimmt.
+   Signale ziehen dabei – wie beim Ziehen per Hand – aus anderen Gruppen derselben Grenze um. */
+const SIF_NEU="wb-sif-neu";
+function sifVormerkungen(){
+  let v=[];try{v=JSON.parse(localStorage.getItem(SIF_NEU)||"[]")}catch(e){}
+  if(!Array.isArray(v)||!v.length)return 0;
+  const L=sifListe();let n=0;
+  for(const x of v){if(!x||!Array.isArray(x.signale))continue;
+    const id=x.id&&!L.some(f=>f.id===x.id)?x.id:sifNeueId();
+    const g={id,name:String(x.name||id),ebene:x.ebene==="cluster"?"cluster":"system",richtung:x.richtung==="aus"?"aus":"ein",cluster:x.ebene==="cluster"?String(x.cluster||""):"",signale:[...new Set(x.signale.map(String))]};
+    for(const f of L)if(f.ebene===g.ebene&&f.richtung===g.richtung&&(f.cluster||"")===g.cluster)f.signale=f.signale.filter(m=>!g.signale.includes(m));
+    L.push(g);n++}
+  try{localStorage.removeItem(SIF_NEU)}catch(e){}
+  if(n){try{localStorage.setItem(SIF_LS,JSON.stringify(L))}catch(e){}try{spiegeln()}catch(e){}if(typeof toast==="function")toast(n===1?"1 Signalgruppe aus dem Anforderungsbuch übernommen":n+" Signalgruppen aus dem Anforderungsbuch übernommen")}
+  return n}
+addEventListener("storage",e=>{if(e.key===SIF_NEU&&e.newValue&&S.model&&sifVormerkungen()){sifRender();renderGraph()}});
 function sifCl(n){const g=S.grpOf&&S.grpOf.get(n);return g?String(g).replace(/^✎ /,""):prefixOf(n)}
 function sifGrenzen(){
   const M=S.model,G=new Map();if(!M)return G;
