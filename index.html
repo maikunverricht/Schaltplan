@@ -631,6 +631,9 @@ svg.rq-kanten text{font:10.5px var(--mono);fill:var(--text-2);paint-order:stroke
 .rq-r{padding:6px 2px;border-bottom:1px solid var(--line);font-size:12.5px}
 .rq-r:last-of-type{border-bottom:0}
 .rq-r .id{font:600 11px var(--mono);color:var(--text-2)}
+.rq-zu{border:0;background:none;padding:0;cursor:pointer;color:var(--info)!important;text-decoration:underline;text-underline-offset:2px}
+.rq-obj.blink{animation:rqBlink 2.4s ease-out}
+@keyframes rqBlink{0%,40%{box-shadow:0 0 0 5px color-mix(in srgb,var(--info) 40%,transparent)}100%{box-shadow:var(--shadow)}}
 .rq-r .t{display:block;color:var(--text);line-height:1.4}
 .rq-r .tg{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
 .rq-tag{font:10.5px var(--mono);border:1px solid var(--line);border-radius:100px;padding:0 6px;color:var(--text-2);background:var(--film)}
@@ -8369,13 +8372,14 @@ function renderRq(){
   box.querySelectorAll("[data-rq-auf]").forEach(b=>b.onclick=()=>{const id=b.dataset.rqAuf;RQ.offen.has(id)?RQ.offen.delete(id):RQ.offen.add(id);renderRq()});
   box.querySelectorAll("[data-rq-rein]").forEach(b=>b.onclick=()=>{RQ.e=4;RQ.cl=b.dataset.rqRein;rqMerken();renderRq()});
   box.querySelectorAll("[data-rq-neu]").forEach(b=>b.onclick=()=>rqNeu(b.dataset.rqNeu));
+  document.querySelectorAll("#p-req [data-rq-req]").forEach(b=>b.onclick=()=>rqImBuch(b.dataset.rqReq,b.dataset.rqIid));
   $("#rqPfad").querySelectorAll("[data-rq-zu]").forEach(b=>b.onclick=()=>{RQ.e=+b.dataset.rqZu;rqMerken();renderRq()});
   const sel=$("#rqCl");if(sel)sel.onchange=()=>{RQ.cl=sel.value;rqMerken();renderRq()};
   requestAnimationFrame(rqKanten);
 }
 function rqZeile(r,b,ak){
   const art=b?(r.auf.find(x=>x.iid===ak.id)||{}).art:"";
-  return `<div class="rq-r"><span class="id">${esc(r.id)}</span><span class="t">${esc(r.t)}</span><span class="tg">${b?`<span class="rq-tag b">${art==="betroffen"?"betroffen":"neu"} · ${esc(ak.id)}</span>`:""}${r.sig.slice(0,3).map(m=>`<span class="rq-tag">${esc(m)}</span>`).join("")}${r.sig.length>3?`<span class="rq-tag">+${r.sig.length-3}</span>`:""}</span></div>`;
+  return `<div class="rq-r" data-rq-r="${esc(r.id)}"><button type="button" class="id rq-zu" data-rq-req="${esc(r.id)}" data-rq-iid="${esc((b&&ak?ak.id:r.auf[0].iid)||"")}" title="Im Anforderungsbuch öffnen">${esc(r.id)} ›</button><span class="t">${esc(r.t)}</span><span class="tg">${b?`<span class="rq-tag b">${art==="betroffen"?"betroffen":"neu"} · ${esc(ak.id)}</span>`:""}${r.sig.slice(0,3).map(m=>`<span class="rq-tag">${esc(m)}</span>`).join("")}${r.sig.length>3?`<span class="rq-tag">+${r.sig.length-3}</span>`:""}</span></div>`;
 }
 function rqKanten(){
   const V=RQ.sicht,svg=$("#rqKanten"),lab=$("#rqLabels"),bu=$("#rqBuehne");if(!V||!svg||!bu||bu.offsetParent===null)return;
@@ -8394,6 +8398,32 @@ function rqKanten(){
       return `<path class="${[h?"hi":"",k||""].join(" ").trim()}" d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" marker-end="url(#rqSp)"><title>${esc(l||"")}</title></path>`}).join("");
   lab.innerHTML=L.join("");
 }
+/* Verknüpfung Architektur ⇄ Anforderung (seit 20.12.2026, Maik): ID antippen öffnet sie im
+   Anforderungsbuch (wb-anf-zeige); „Im Schaltplan“ dort legt sp-rq-zeige ab, hier öffnet sich dann
+   die passende Ebene mit aufgeklapptem Block. */
+function rqImBuch(id,iid){
+  try{localStorage.setItem("wb-anf-zeige",JSON.stringify({id,auftrag:iid||"",zeit:Date.now()}))}catch(e){}
+  if(window.parent&&window.parent!==window){try{window.parent.postMessage({typ:"wb-oeffnen",id:"anforderungsbuch",tab:"auftraege"},location.origin);return}catch(e){}}
+  window.open("../Anforderungsbuch/#auftraege","_blank");
+}
+function rqZeigen(){
+  let v=null;try{v=JSON.parse(localStorage.getItem("sp-rq-zeige")||"null")}catch(e){}
+  if(!v||!v.id||!S.model)return;try{localStorage.removeItem("sp-rq-zeige")}catch(e){}
+  if(Date.now()-(+v.zeit||0)>10*60*1000)return;
+  if([2,3,4].includes(+v.e))RQ.e=+v.e;if(RQ.e===4&&v.cl)RQ.cl=v.cl;rqMerken();
+  openTab("req");renderRq();
+  const V=RQ.sicht;if(!V)return;
+  let blk=null;for(const [k,l] of V.zu)if(l.some(r=>r.id===v.id)){blk=k;break}
+  if(!blk&&RQ.e===4&&RQ.cls&&!v.cl){/* L4 ohne Cluster: alle Cluster durchsuchen */
+    for(const c of RQ.cls){RQ.cl=c;renderRq();for(const [k,l] of RQ.sicht.zu)if(l.some(r=>r.id===v.id)){blk=k;break}if(blk)break}}
+  if(!blk){const d=document.querySelector("#rqOhne details");if(d)d.open=true;toast(v.id+(rqLesen().some(r=>r.id===v.id)?" passt zu keinem Block":" ist noch nicht im Schaltplan angekommen"));return}
+  RQ.offen.add(blk);renderRq();
+  setTimeout(()=>{const el=document.querySelector(`.rq-obj[data-rq-id="${CSS.escape(blk)}"]`);if(!el)return;
+    el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center",inline:"center"});
+    el.classList.remove("blink");void el.offsetWidth;el.classList.add("blink");
+    const r=el.querySelector(`[data-rq-r="${CSS.escape(v.id)}"]`);if(r)r.style.background="var(--amber-soft)"},60);
+}
+addEventListener("storage",e=>{if(e.key==="sp-rq-zeige"&&e.newValue)setTimeout(rqZeigen,60)});
 /* Vorlage fürs Anforderungsbuch: Ebene, Cluster/Funktion, Signale, Signalgruppe des Blocks */
 function rqNeu(id){
   const V=RQ.sicht;if(!V)return;
@@ -8445,6 +8475,7 @@ let tt;function toast(t){let el=$(".toast");if(!el){el=document.createElement("d
 WBTor.start(function(){
 loadSample();
 try{const t=localStorage.getItem("ap-tab");if(t&&t!=="arch")openTab(t)}catch(e){}
+setTimeout(rqZeigen,300);
 });
 </script>
 
