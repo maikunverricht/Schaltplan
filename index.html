@@ -6951,11 +6951,22 @@ function spiegeln(){
   for(const c of out){const f=fnProcs.get(c.n);if(f)for(const x of f.values())if(!c.procs.some(p=>p.p===x.p))c.procs.push(x)}
   const cond={};
   for(const f of m.flows){const cd=f.icond||f.econd;if(cd&&f.from!==ENV)cond[f.m+">"+f.to]=cd}
+  /* Funktionen (seit 20.12.2026): Rahmen für den Funktionsentwurf – FC, Cluster, Datei, Raster, Aufrufer, gelesene/geschriebene Größen */
+  const funktionen={},von=new Map();
+  for(const c of m.comps.values())for(const f of c.funcs)for(const k of (f.calls||[])){if(!von.has(k))von.set(k,new Set());von.get(k).add(f.name)}
+  for(const c of m.comps.values())for(const f of c.funcs){
+    if(funktionen[f.name])continue;
+    const g=S.grpOf&&S.grpOf.get(c.name);
+    funktionen[f.name]={fc:c.name,cl:g?String(g).replace(/^✎ /,""):prefixOf(c.name),d:f.file||"",
+      r:[...new Set((m.reach.get(f.name)||[]).map(x=>x.r&&x.r.txt).filter(Boolean))].slice(0,6),
+      von:[...(von.get(f.name)||[])].filter(n=>n!==f.name).sort().slice(0,10),
+      R:[...(f.R||f.mR||[])].sort().slice(0,40),W:[...(f.W||f.mW||[])].sort().slice(0,40)};
+  }
   const kopie={app:"werkbank-schaltplan",version:1,updated:new Date().toISOString(),
     quelle:{dateien:S.files.filter(f=>!f.sample).length,c:S.files.filter(f=>!f.sample&&f.kind==="c").length,pv:S.files.filter(f=>!f.sample&&f.kind==="pv").length,
       konfiguration:m.cfg&&m.cfg.mode==="cfg"?"Variante":"alle Varianten"},
     anzahl:{komponenten:out.length,prozesse:out.reduce((s,c)=>s+c.procs.length,0),messages:m.M.size,fluesse:m.flows.length},
-    comps:out,cond,
+    comps:out,cond,funktionen,
     /* SystemInterfaces (seit 18.11.2026): Gruppierung und Name gehören dem Schaltplan; beschrieben werden sie im Anforderungsbuch */
     interfaces:sifListe().map(f=>({id:f.id,name:f.name,ebene:f.ebene,richtung:f.richtung,cluster:f.cluster||"",signale:f.signale.slice()}))};
   try{localStorage.setItem("wb-schaltplan-data",JSON.stringify(kopie))}catch(e){console.warn("Lesekopie zu groß",e)}
@@ -8031,6 +8042,13 @@ function wkEvalApply(){
       `<br><b>Impacted außerhalb der Kette</b> (andere Features, über alle Cluster): ${outside.length?cap(outside.map(m=>where(m)?m+" ("+where(m)+")":m)):"keine."}`+(F.cut?' <b class="warnt">Gekürzt auf 320 Knoten.</b>':"");
   }
   out.innerHTML=h+` <button class="pill" type="button" id="wkEvalCsv" style="margin-left:6px">Liste kopieren</button>`;
+  /* Seit 20.12.2026: betroffene Funktionen für den Funktionsentwurf (Hinweis „nicht geladen“) */
+  try{const fns=new Set();red.union(p).filter(n=>n.id().startsWith("F:")).forEach(n=>fns.add(n.id().slice(2).split(".").slice(1).join(".")));
+    /* zusammengefasste Kette: die Funktionen stehen an den Kanten („über …“) */
+    cone.edges().forEach(e=>String(e.data("via")||"").split(", ").forEach(x=>{const n=x.replace(/\(\)$/,"").split(".").slice(1).join(".");if(n)fns.add(n)}));
+    const a=JSON.parse(localStorage.getItem("wb-aktiver-auftrag")||"null");
+    localStorage.setItem("wb-wirkkette-ergebnis",JSON.stringify({groesse:S.wk,punkt:S.wkP,richtung:ev,fn:[...fns].sort(),
+      groessen:red.filter("node.msg").map(nm).sort().slice(0,200),auftrag:(a&&a.id)||"",beispiel:S.files.some(f=>f.sample),zeit:Date.now()}))}catch(e){}
   $("#wkEvalCsv").onclick=()=>{const q=v=>/[;"\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;copyText([["Art","Größe","Cluster/FC","Richtung"],...lines].map(r=>r.map(q).join(";")).join("\n"),"Liste")};
 }
 function wkSelTxt(t){
