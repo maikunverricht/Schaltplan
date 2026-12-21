@@ -6967,6 +6967,8 @@ function spiegeln(){
       konfiguration:m.cfg&&m.cfg.mode==="cfg"?"Variante":"alle Varianten"},
     anzahl:{komponenten:out.length,prozesse:out.reduce((s,c)=>s+c.procs.length,0),messages:m.M.size,fluesse:m.flows.length},
     comps:out,cond,funktionen,
+    /* Seit 21.12.2026: gewählte Variante (Systemkonstanten) für CodeCompare – nur bei konkreter Konfiguration */
+    varianten:S.cfg&&S.cfg.mode==="cfg"?Object.assign({},S.cfg.values||{}):null,
     /* SystemInterfaces (seit 18.11.2026): Gruppierung und Name gehören dem Schaltplan; beschrieben werden sie im Anforderungsbuch */
     interfaces:sifListe().map(f=>({id:f.id,name:f.name,ebene:f.ebene,richtung:f.richtung,cluster:f.cluster||"",signale:f.signale.slice()}))};
   try{localStorage.setItem("wb-schaltplan-data",JSON.stringify(kopie))}catch(e){console.warn("Lesekopie zu groß",e)}
