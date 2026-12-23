@@ -412,9 +412,10 @@ h3{margin:0;font-size:15px;letter-spacing:-.01em;font-weight:700;font-variation-
 .helppop .legend{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .helppop:focus{outline:none}
 /* Kopf kompakt */
-.hero{padding-block:clamp(20px,3vw,30px) 0}
-.hero h1{font-size:clamp(24px,3.2vw,36px);margin-top:10px}
-.hero .stats{margin-top:12px}
+/* Name steht in der Kopfzeile: Titel nur noch für Vorleseprogramme */
+.nur-vorlesen{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.hero{position:relative;display:flex;align-items:center;gap:12px;padding-block:2px 0}
+.hero .stats{margin-top:0}
 /* Graph: volle Breite, Höhe nach Bildschirm */
 .panel .archgrid{display:block}
 .cywrap{position:relative;margin-top:12px}
@@ -783,8 +784,7 @@ svg.rq-kanten text{font:10.5px var(--mono);fill:var(--text-2);paint-order:stroke
 
 <main class="wrap" id="top">
   <section class="hero">
-    <div class="eyebrow">SWE.2 · Architektur · Wirkkette und Funktionen</div>
-    <h1><span>Schalt</span><em>plan.</em></h1>
+    <h1 class="nur-vorlesen">Schaltplan</h1>
     <p class="lead">C-Dateien und PaVaSt einlegen: Imports und Exports werden statisch abgeglichen, Aufrufketten verfolgt und die Architektur als Graph gezeichnet. Keine Datei verlässt den Browser.</p>
     <div class="stats" id="stats"></div>
   </section>
@@ -7128,7 +7128,7 @@ addEventListener("resize",closeHelp);addEventListener("scroll",()=>{if(hpBtn&&Da
     h.appendChild(mkHelp(html,h.textContent));p.remove();
   });
   const lead=document.querySelector(".hero .lead");
-  if(lead){document.querySelector(".hero h1").appendChild(mkHelp("<p>"+lead.innerHTML+"</p><p><b>Begriffe:</b> Eine <b>FC</b> ist eine Funktion mit C-Datei und PaVaSt. Eine <b>Funktionalität</b> ist eine C-Funktion darin. Eine <b>Größe</b> ist eine Message. Ein <b>Cluster</b> fasst FCs mit gleichem Präfix zusammen.</p><p>Die Leiste unten wechselt die Ansicht: antippen oder die Kugel ziehen.</p>","Schaltplan"));lead.remove()}
+  if(lead){document.querySelector(".hero").appendChild(mkHelp("<p>"+lead.innerHTML+"</p><p><b>Begriffe:</b> Eine <b>FC</b> ist eine Funktion mit C-Datei und PaVaSt. Eine <b>Funktionalität</b> ist eine C-Funktion darin. Eine <b>Größe</b> ist eine Message. Ein <b>Cluster</b> fasst FCs mit gleichem Präfix zusammen.</p><p>Die Leiste unten wechselt die Ansicht: antippen oder die Kugel ziehen.</p>","Schaltplan"));lead.remove()}
   $(".fb-in").appendChild(mkHelp("<p>Ohne Fokus zeigen alle Reiter alles. Mit Fokus nur das Gewählte und seine direkten Partner: eine FC, einen Cluster, eine Message oder eine Funktionalität.</p><p>Namen in Tabellen und Details lassen sich anklicken und setzen den Fokus direkt. Gelöst wird er mit dem Chip in der Kopfleiste.</p><p><b>Cluster</b> bündeln FCs. Standard ist <b>nach Präfix</b>: alle FCs mit gleichem Namensteil vor dem ersten Unterstrich bilden einen Cluster, <code>SCR_Dos</code> und <code>Scr_DosVlv</code> also <code>SCR</code>. Groß- und Kleinschreibung spielt dabei keine Rolle. Eine FC ohne Partner gleichen Präfixes bleibt einzeln. Alternativ nach Ordner (die Ebene, die tatsächlich trennt) oder automatisch nach Kopplung. Bei Kopplung landen FCs, die viele Messages und Aufrufe austauschen, im selben Cluster.</p><p>Eigene Cluster legst du im Graph an: „Auswählen“ einschalten, FCs antippen und zusammenfassen. Sie gelten in jeder Gruppierung und bleiben in diesem Browser gespeichert.</p>","Fokus und Cluster"));
   $(".cfg-btns").appendChild(mkHelp("<p><b>Alle Varianten</b> zeigt den Code aller Zweige zusammen. Bedingungen stehen trotzdem dabei: in der Spalte „Bedingung“, als „Variante“ und ◇ in der Exportliste und als „nur wenn …“.</p><p><b>Konkrete Konfiguration</b> wertet die Systemkonstanten aus. Abgeschaltete Zweige, Importe, Exporte und Aufrufe fehlen dann in allen Reitern. Ein geänderter Wert schaltet automatisch in diesen Modus.</p><p>Werte kommen aus <code>#define</code> in eingelegten Headern, aus <code>SW-SYSTEMCONST</code>, aus einer geladenen Wertedatei oder aus deiner Eingabe. Ohne Wert gilt eine Bedingung als „vielleicht“, der Code bleibt drin.</p><p><b>SyC-Muster</b> legt fest, woran Systemkonstanten erkannt werden, zum Beispiel <code>SY_*, *_SY, *_SC</code>. <code>*</code> steht für einen beliebigen Namensteil, Groß- und Kleinschreibung zählt.</p><p><b>Als A merken</b> hält die Werte fest, <b>Mit A vergleichen</b> zeigt, welche Schnittstellen, Exporte und Aufrufe sich unterscheiden.</p>","Konfiguration"));
 })();
